@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from 'react'
 type Permission = { name: string; category: string; title: string; description: string; known: boolean }
 type Analysis = { id: string; fileName: string; appName: string; packageName: string; permissions: Permission[]; source: 'mobsf' | 'demo' }
 type Comparison = { common: string[]; leftOnly: string[]; rightOnly: string[] }
+const API_BASE = window.location.protocol === 'chrome-extension:' ? 'http://127.0.0.1:8001' : ''
+const apiFetch = (path: string, options?: RequestInit) => fetch(`${API_BASE}${path}`, options)
 
 const demoPermission = (name: string, category: string, title: string, description: string): Permission => ({
   name: `android.permission.${name}`, category, title, description, known: true,
@@ -11,17 +13,17 @@ const demo: [Analysis, Analysis] = [
   {
     id: 'demo-photo', fileName: 'sample-camera.apk', appName: '사진 메모 (가상 예시)', packageName: 'example.photo', source: 'demo',
     permissions: [
-      demoPermission('CAMERA', '카메라', '카메라 사용', '사진이나 동영상을 촬영할 수 있는 권한을 요청합니다.'),
-      demoPermission('READ_MEDIA_IMAGES', '사진·미디어', '사진 읽기', '기기에 저장된 이미지에 접근할 수 있는 권한을 요청합니다.'),
-      demoPermission('INTERNET', '네트워크', '인터넷 연결', '인터넷 통신을 할 수 있는 권한을 선언합니다.'),
+      demoPermission('CAMERA', '카메라', '카메라 사용', '허용하면 앱에서 카메라로 사진이나 영상을 찍을 수 있어요.'),
+      demoPermission('READ_MEDIA_IMAGES', '사진·미디어', '사진 읽기', '허용하면 기기에 저장된 사진을 볼 수 있어요.'),
+      demoPermission('INTERNET', '네트워크', '인터넷 연결', '앱이 인터넷에 연결할 수 있어요. 이 권한만으로 내 정보를 보냈는지는 알 수 없어요.'),
     ],
   },
   {
     id: 'demo-map', fileName: 'sample-map.apk', appName: '동네 지도 (가상 예시)', packageName: 'example.map', source: 'demo',
     permissions: [
-      demoPermission('ACCESS_FINE_LOCATION', '위치', '정확한 위치', '기기의 정확한 위치 정보에 접근할 수 있는 권한을 요청합니다.'),
-      demoPermission('ACCESS_BACKGROUND_LOCATION', '위치', '백그라운드 위치', '앱을 사용하지 않는 동안 위치 정보에 접근할 수 있는 권한을 요청합니다.'),
-      demoPermission('INTERNET', '네트워크', '인터넷 연결', '인터넷 통신을 할 수 있는 권한을 선언합니다.'),
+      demoPermission('ACCESS_FINE_LOCATION', '위치', '정확한 위치', '허용하면 앱이 내 현재 위치를 자세히 알 수 있어요. 실제 정확도는 기기 설정에 따라 달라져요.'),
+      demoPermission('ACCESS_BACKGROUND_LOCATION', '위치', '백그라운드 위치', '허용하면 앱을 열어두지 않은 동안에도 내 위치에 접근할 수 있어요.'),
+      demoPermission('INTERNET', '네트워크', '인터넷 연결', '앱이 인터넷에 연결할 수 있어요. 이 권한만으로 내 정보를 보냈는지는 알 수 없어요.'),
     ],
   },
 ]
@@ -36,6 +38,7 @@ function PermissionList({ permissions }: { permissions: Permission[] }) {
     (groups[permission.category] ??= []).push(permission)
     return groups
   }, {}), [permissions])
+  if (!permissions.length) return <p className="feedback">MobSF 결과에 선언된 권한이 없습니다.</p>
   return <div className="permission-groups">
     {Object.entries(grouped).map(([category, items]) => <section className="permission-group" key={category}>
       <h4><span className="symbol">{categorySymbol[category] ?? '◇'}</span>{category}<span className="count">{items?.length}</span></h4>
@@ -53,11 +56,30 @@ function App() {
   const [busy, setBusy] = useState<number | null>(null)
   const [error, setError] = useState('')
   const [comparison, setComparison] = useState<Comparison | null>(null)
+  const [serverStatus, setServerStatus] = useState<'checking' | 'ready' | 'unconfigured' | 'offline'>('checking')
+
+  useEffect(() => {
+    apiFetch('/api/health').then(async response => {
+      if (!response.ok) throw new Error('offline')
+      return response.json() as Promise<{ mobsfConfigured: boolean }>
+    }).then(health => setServerStatus(health.mobsfConfigured ? 'ready' : 'unconfigured'))
+      .catch(() => setServerStatus('offline'))
+  }, [])
 
   useEffect(() => {
     if (!analyses[0] || !analyses[1]) { setComparison(null); return }
+    if (analyses[0].source === 'demo' && analyses[1].source === 'demo') {
+      const leftNames = new Set(analyses[0].permissions.map(permission => permission.name))
+      const rightNames = new Set(analyses[1].permissions.map(permission => permission.name))
+      setComparison({
+        common: [...leftNames].filter(name => rightNames.has(name)).sort(),
+        leftOnly: [...leftNames].filter(name => !rightNames.has(name)).sort(),
+        rightOnly: [...rightNames].filter(name => !leftNames.has(name)).sort(),
+      })
+      return
+    }
     const controller = new AbortController()
-    fetch('/api/compare', {
+    apiFetch('/api/compare', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
       body: JSON.stringify({ left: analyses[0], right: analyses[1] }),
     }).then(async response => {
@@ -73,7 +95,7 @@ function App() {
     const form = new FormData()
     form.append('file', file)
     try {
-      const response = await fetch('/api/analyze', { method: 'POST', body: form })
+      const response = await apiFetch('/api/analyze', { method: 'POST', body: form })
       const result = await response.json()
       if (!response.ok) throw new Error(result.detail || '분석에 실패했습니다.')
       setAnalyses(previous => { const next = [...previous] as [Analysis | null, Analysis | null]; next[slot] = result as Analysis; return next })
@@ -89,13 +111,15 @@ function App() {
   return <div className="page">
     <header className="site-header"><div className="shell header-inner"><a className="brand" href="#top"><span className="brand-mark">◈</span> DataMirror</a><span className="header-caption">Android 권한을 더 명확하게</span></div></header>
     <main id="top" className="shell">
-      <section className="hero"><div className="eyebrow">APP PERMISSION EXPLORER <span> / </span> 01</div>
+      <section className="hero"><div className="eyebrow">CHROME EXTENSION <span> / </span> ANDROID APK 분석</div>
         <h1>이 앱은 내 정보에<br /><em>어디까지 접근할 수 있을까?</em></h1>
-        <p>APK에 선언된 권한을 쉬운 말로 살펴보고, 두 앱의 차이를 나란히 확인하세요.</p>
+        <p>APK를 올리면 MobSF가 권한을 찾아요. DataMirror가 그 의미를 쉬운 말로 풀어드립니다.</p>
         <div className="hero-rule"><span>정적 분석 기반</span><span>쉬운 한국어 설명</span><span>앱 간 비교</span></div>
       </section>
 
       <section className="notice" role="note"><span className="notice-icon">i</span><div><strong>이 화면은 접근 가능성을 보여줍니다.</strong><p>권한 선언만으로 실제 허용 여부나 개인정보의 접근·수집·전송 여부를 확인할 수 없습니다. 앱 기능에 꼭 필요한 권한인지도 자동 판정하지 않습니다.</p></div></section>
+
+      <p className="server-status" role="status">{serverStatus === 'ready' ? '● MobSF 분석 준비 완료' : serverStatus === 'unconfigured' ? '● 서버 연결됨 · MobSF API 키 설정 필요' : serverStatus === 'offline' ? '● 로컬 분석 서버 연결 안 됨 · 가상 예시는 사용 가능' : '● 로컬 분석 서버 확인 중'}</p>
 
       <section className="workspace" aria-labelledby="workspace-heading"><div className="section-heading"><div><span className="section-kicker">01 / 분석하기</span><h2 id="workspace-heading">비교할 APK를 올려주세요</h2></div><button className="text-button" onClick={() => { setError(''); setAnalyses(demo) }}>가상 예시 보기 <span aria-hidden="true">↗</span></button></div>
         <div className="upload-grid">{[0, 1].map(slot => <div className="upload-card" key={slot}>

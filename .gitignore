@@ -5,5 +5,6 @@ __pycache__/
 node_modules/
 dist/
 *.tsbuildinfo
+.codex-build/
 .pytest_cache/
 *.apk

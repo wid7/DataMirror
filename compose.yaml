@@ -4,7 +4,7 @@ services:
     environment:
       MOBSF_API_KEY: ${MOBSF_API_KEY:?Set MOBSF_API_KEY in .env}
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - mobsf_data:/home/mobsf/.MobSF
 
@@ -18,12 +18,14 @@ services:
       MAX_APK_MB: 50
     depends_on:
       - mobsf
+    ports:
+      - "127.0.0.1:8001:8001"
 
   web:
     build:
       context: frontend
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     depends_on:
       - api
 

@@ -67,6 +67,15 @@ class ApiTests(unittest.TestCase):
         })
         self.assertEqual(response.json()["leftOnly"], ["a"])
 
+    def test_chrome_extension_origin(self):
+        origin = "chrome-extension://" + "a" * 32
+        response = self.client.options("/api/analyze", headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["access-control-allow-origin"], origin)
+
 
 if __name__ == "__main__":
     unittest.main()
