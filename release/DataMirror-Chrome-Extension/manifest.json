@@ -1,16 +1,22 @@
 {
   "manifest_version": 3,
-  "name": "DataMirror - Android 권한 설명",
-  "version": "0.2.0",
-  "description": "APK의 선언된 Android 권한을 MobSF 분석 결과로 읽고 쉬운 한국어로 설명합니다.",
-  "action": {
-    "default_title": "DataMirror 열기"
-  },
-  "background": {
-    "service_worker": "background.js"
-  },
-  "host_permissions": [
-    "http://127.0.0.1:8001/*",
-    "http://localhost:8001/*"
+  "name": "DataMirror - 웹 권한 쉬운 설명",
+  "version": "1.0.0",
+  "description": "웹사이트가 위치, 카메라, 마이크, 알림을 요청할 때 쉬운 한국어로 설명합니다.",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["explainer.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["page-bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
   ]
 }

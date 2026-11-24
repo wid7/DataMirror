@@ -1,3 +1,7 @@
+# 이전 APK 기획 문서
+
+이 문서는 초기 MobSF·APK 실험에 관한 기록입니다. 현재 Chrome 웹 권한 요청 설명기의 구조는 [web-permissions.md](web-permissions.md)를 참고하세요.
+
 # DataMirror 구조와 동작
 
 ## 실행 흐름

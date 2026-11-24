@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "DataMirror - 웹 권한 쉬운 설명",
+  "version": "1.0.0",
+  "description": "웹사이트가 위치, 카메라, 마이크, 알림을 요청할 때 쉬운 한국어로 설명합니다.",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["explainer.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["page-bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ]
+}
