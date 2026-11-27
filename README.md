@@ -61,3 +61,24 @@ presentation/          이전 APK 기획의 발표 자료 (새 PPT·영상은 �
 - [위치 API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition)
 - [카메라·마이크 API](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
 - [알림 권한 API](https://developer.mozilla.org/en-US/docs/Web/API/Notification/requestPermission_static)
+
+## 휴대전화에서 앱 권한 통역하기 (모바일 웹)
+
+PC 크롬의 확장 프로그램은 **웹사이트** 권한 요청을 설명하고, 모바일 웹 화면은 **Android 앱(APK)** 이 선언한 권한과 외부 추적 도구를 설명합니다. 휴대전화 크롬은 확장 프로그램을 지원하지 않으므로, 앱 권한 통역은 일반 웹페이지로 제공합니다.
+
+### 시연 방법
+1. 저장소 루트의 `.env`에 `MOBSF_API_KEY`와 함께 `WEB_BIND=0.0.0.0`을 추가합니다.
+2. `docker compose up --build`로 MobSF, API, 웹 화면을 실행합니다.
+3. 노트북의 내부 IP를 확인합니다 (Windows `ipconfig`, macOS/Linux `ip addr` 또는 `ifconfig`).
+4. 같은 Wi-Fi에 연결된 휴대전화 브라우저에서 `http://노트북IP:8080`을 엽니다.
+5. 휴대전화에 저장된 APK를 선택해 분석합니다.
+
+`WEB_BIND`를 설정하지 않으면 웹 화면은 지금처럼 이 컴퓨터(127.0.0.1)에서만 열립니다. MobSF와 API 포트는 계속 이 컴퓨터에서만 열리고, 휴대전화는 웹 화면(8080)을 통해서만 분석을 요청합니다. 공용 Wi-Fi에서는 `WEB_BIND=0.0.0.0`을 사용하지 마세요.
+
+### 추가된 기능
+- **권한 설명 사전 확장 (18개 → 52개):** `backend/app/catalog.json`. 광고 ID(`com.google.android.gms.permission.AD_ID`)처럼 `android.permission.`으로 시작하지 않는 권한도 전체 이름으로 설명합니다.
+- **허용 방식 표시:** 각 권한에 `사용 중 허락 필요`, `설정에서 직접 허용`, `설치 시 자동 허용` 중 하나를 표시합니다.
+- **외부 추적 도구 통역:** `backend/app/trackers.py`. MobSF가 Exodus Privacy 목록으로 찾은 트래커를 광고·사용 통계·오류 보고 등 쉬운 한국어 분류로 보여 줍니다. 트래커 코드가 앱에 들어 있다는 뜻이며, 실제 작동이나 데이터 전송을 확인한 결과는 아닙니다.
+
+### 테스트
+`python -m unittest discover -s backend/tests -v`
