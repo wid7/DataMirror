@@ -25,7 +25,8 @@ services:
     build:
       context: frontend
     ports:
-      - "127.0.0.1:8080:80"
+      # 기본은 이 컴퓨터에서만 접속. 같은 Wi-Fi의 휴대전화로 시연할 때만 .env에 WEB_BIND=0.0.0.0
+      - "${WEB_BIND:-127.0.0.1}:8080:80"
     depends_on:
       - api
 
