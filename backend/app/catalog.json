@@ -1,20 +1,70 @@
 {
-  "CAMERA": {"category": "카메라", "title": "카메라 사용", "description": "허용하면 앱에서 카메라로 사진이나 영상을 찍을 수 있어요."},
-  "RECORD_AUDIO": {"category": "마이크", "title": "마이크 사용", "description": "허용하면 앱이 마이크 소리를 녹음할 수 있어요."},
-  "ACCESS_FINE_LOCATION": {"category": "위치", "title": "정확한 위치", "description": "허용하면 앱이 내 현재 위치를 자세히 알 수 있어요. 실제 정확도는 기기 설정에 따라 달라져요."},
-  "ACCESS_COARSE_LOCATION": {"category": "위치", "title": "대략적인 위치", "description": "허용하면 앱이 내가 있는 대략적인 지역을 알 수 있어요."},
-  "ACCESS_BACKGROUND_LOCATION": {"category": "위치", "title": "백그라운드 위치", "description": "허용하면 앱을 열어두지 않은 동안에도 내 위치에 접근할 수 있어요."},
-  "READ_CONTACTS": {"category": "연락처", "title": "연락처 읽기", "description": "허용하면 앱이 내 휴대전화에 저장된 연락처를 볼 수 있어요."},
-  "WRITE_CONTACTS": {"category": "연락처", "title": "연락처 수정", "description": "허용하면 앱이 내 연락처를 추가하거나 바꿀 수 있어요."},
-  "READ_CALENDAR": {"category": "일정", "title": "일정 읽기", "description": "허용하면 앱이 내 캘린더 일정을 볼 수 있어요."},
-  "WRITE_CALENDAR": {"category": "일정", "title": "일정 수정", "description": "허용하면 앱이 내 캘린더 일정을 추가하거나 바꿀 수 있어요."},
-  "READ_SMS": {"category": "메시지", "title": "문자 읽기", "description": "허용하면 앱이 내 휴대전화에 저장된 문자 메시지를 읽을 수 있어요."},
-  "SEND_SMS": {"category": "메시지", "title": "문자 보내기", "description": "허용하면 앱이 문자 메시지를 보낼 수 있어요."},
-  "READ_CALL_LOG": {"category": "통화", "title": "통화 기록 읽기", "description": "허용하면 앱이 내 통화 기록을 볼 수 있어요."},
-  "READ_PHONE_STATE": {"category": "기기 정보", "title": "전화 상태 확인", "description": "허용하면 앱이 통화 상태와 일부 기기 정보를 확인할 수 있어요. 범위는 Android 버전에 따라 달라요."},
-  "READ_MEDIA_IMAGES": {"category": "사진·미디어", "title": "사진 읽기", "description": "허용하면 앱이 기기에 저장된 사진을 볼 수 있어요."},
-  "READ_MEDIA_VIDEO": {"category": "사진·미디어", "title": "동영상 읽기", "description": "허용하면 앱이 기기에 저장된 동영상을 볼 수 있어요."},
-  "READ_MEDIA_AUDIO": {"category": "사진·미디어", "title": "오디오 읽기", "description": "허용하면 앱이 기기에 저장된 오디오 파일에 접근할 수 있어요."},
-  "POST_NOTIFICATIONS": {"category": "알림", "title": "알림 표시", "description": "허용하면 앱이 휴대전화 화면에 알림을 띄울 수 있어요."},
-  "INTERNET": {"category": "네트워크", "title": "인터넷 연결", "description": "앱이 인터넷에 연결할 수 있어요. 이 권한만으로 내 정보를 보냈는지는 알 수 없어요."}
+  "CAMERA": {"category": "카메라", "level": "runtime", "title": "카메라 사용", "description": "허용하면 앱에서 카메라로 사진이나 영상을 찍을 수 있어요."},
+  "RECORD_AUDIO": {"category": "마이크", "level": "runtime", "title": "마이크 사용", "description": "허용하면 앱이 마이크로 주변 소리를 녹음할 수 있어요."},
+
+  "ACCESS_FINE_LOCATION": {"category": "위치", "level": "runtime", "title": "정확한 위치", "description": "허용하면 앱이 내가 지금 어느 건물 근처에 있는지까지 알 수 있어요. 실제 정확도는 기기 설정에 따라 달라져요."},
+  "ACCESS_COARSE_LOCATION": {"category": "위치", "level": "runtime", "title": "대략적인 위치", "description": "허용하면 앱이 내가 어느 동네쯤에 있는지 알 수 있어요."},
+  "ACCESS_BACKGROUND_LOCATION": {"category": "위치", "level": "runtime", "title": "백그라운드 위치", "description": "허용하면 앱을 열어두지 않은 동안에도 내 위치를 확인할 수 있어요."},
+
+  "READ_CONTACTS": {"category": "연락처", "level": "runtime", "title": "연락처 읽기", "description": "허용하면 앱이 내 휴대전화에 저장된 사람들의 이름과 번호를 볼 수 있어요."},
+  "WRITE_CONTACTS": {"category": "연락처", "level": "runtime", "title": "연락처 수정", "description": "허용하면 앱이 내 연락처를 추가하거나 바꿀 수 있어요."},
+  "GET_ACCOUNTS": {"category": "계정", "level": "runtime", "title": "기기 계정 목록", "description": "앱이 이 기기에 로그인된 계정 목록 일부를 확인할 수 있어요. Android 8.0부터는 볼 수 있는 범위가 크게 줄었어요."},
+
+  "READ_CALENDAR": {"category": "일정", "level": "runtime", "title": "일정 읽기", "description": "허용하면 앱이 내 캘린더에 적힌 약속과 일정을 볼 수 있어요."},
+  "WRITE_CALENDAR": {"category": "일정", "level": "runtime", "title": "일정 수정", "description": "허용하면 앱이 내 캘린더 일정을 추가하거나 바꿀 수 있어요."},
+
+  "READ_SMS": {"category": "메시지", "level": "runtime", "title": "문자 읽기", "description": "허용하면 앱이 내 휴대전화에 저장된 문자 메시지를 읽을 수 있어요."},
+  "RECEIVE_SMS": {"category": "메시지", "level": "runtime", "title": "새 문자 받기", "description": "허용하면 앱이 새로 도착한 문자 메시지를 받아서 읽을 수 있어요."},
+  "SEND_SMS": {"category": "메시지", "level": "runtime", "title": "문자 보내기", "description": "허용하면 앱이 문자 메시지를 보낼 수 있어요. 문자 요금이 나올 수 있어요."},
+
+  "READ_CALL_LOG": {"category": "통화", "level": "runtime", "title": "통화 기록 읽기", "description": "허용하면 앱이 내가 누구와 언제 통화했는지 기록을 볼 수 있어요."},
+  "WRITE_CALL_LOG": {"category": "통화", "level": "runtime", "title": "통화 기록 수정", "description": "허용하면 앱이 내 통화 기록을 추가하거나 지울 수 있어요."},
+  "CALL_PHONE": {"category": "통화", "level": "runtime", "title": "전화 걸기", "description": "허용하면 앱이 전화 앱의 확인 화면 없이 바로 전화를 걸 수 있어요."},
+  "ANSWER_PHONE_CALLS": {"category": "통화", "level": "runtime", "title": "전화 받기", "description": "허용하면 앱이 걸려 온 전화를 대신 받을 수 있어요."},
+
+  "READ_PHONE_STATE": {"category": "기기 정보", "level": "runtime", "title": "전화 상태 확인", "description": "허용하면 앱이 통화 중인지와 일부 기기 정보를 확인할 수 있어요. 범위는 Android 버전에 따라 달라요."},
+  "READ_PHONE_NUMBERS": {"category": "기기 정보", "level": "runtime", "title": "내 전화번호 확인", "description": "허용하면 앱이 이 휴대전화의 전화번호를 알 수 있어요."},
+
+  "READ_MEDIA_IMAGES": {"category": "사진·미디어", "level": "runtime", "title": "사진 읽기", "description": "허용하면 앱이 기기에 저장된 사진을 볼 수 있어요."},
+  "READ_MEDIA_VIDEO": {"category": "사진·미디어", "level": "runtime", "title": "동영상 읽기", "description": "허용하면 앱이 기기에 저장된 동영상을 볼 수 있어요."},
+  "READ_MEDIA_AUDIO": {"category": "사진·미디어", "level": "runtime", "title": "오디오 읽기", "description": "허용하면 앱이 기기에 저장된 음악과 녹음 파일을 볼 수 있어요."},
+  "READ_MEDIA_VISUAL_USER_SELECTED": {"category": "사진·미디어", "level": "runtime", "title": "고른 사진만 읽기", "description": "내가 직접 고른 사진과 동영상만 앱이 볼 수 있어요."},
+  "ACCESS_MEDIA_LOCATION": {"category": "사진·미디어", "level": "runtime", "title": "사진 촬영 장소", "description": "허용하면 앱이 사진에 기록된 촬영 장소 정보를 볼 수 있어요."},
+
+  "READ_EXTERNAL_STORAGE": {"category": "저장공간", "level": "runtime", "title": "저장공간 읽기", "description": "허용하면 앱이 기기에 저장된 사진과 파일을 읽을 수 있어요. Android 13부터는 사진·동영상·오디오 권한으로 나뉘었어요."},
+  "WRITE_EXTERNAL_STORAGE": {"category": "저장공간", "level": "runtime", "title": "저장공간 쓰기", "description": "허용하면 앱이 기기 저장공간에 파일을 저장하거나 바꿀 수 있어요. 최신 Android에서는 효과가 제한돼요."},
+  "MANAGE_EXTERNAL_STORAGE": {"category": "저장공간", "level": "special", "title": "모든 파일 관리", "description": "설정에서 켜면 앱이 기기에 있는 거의 모든 파일을 보고 바꿀 수 있어요."},
+
+  "BODY_SENSORS": {"category": "신체·활동", "level": "runtime", "title": "신체 센서", "description": "허용하면 앱이 심박수 같은 몸 상태 센서 정보를 읽을 수 있어요."},
+  "ACTIVITY_RECOGNITION": {"category": "신체·활동", "level": "runtime", "title": "신체 활동 인식", "description": "허용하면 앱이 내가 걷는지, 뛰는지, 차를 타고 있는지 알 수 있어요."},
+
+  "BLUETOOTH_SCAN": {"category": "주변 기기", "level": "runtime", "title": "주변 블루투스 기기 찾기", "description": "허용하면 앱이 주변의 블루투스 기기를 찾을 수 있어요. 주변 기기 목록으로 대략적인 위치를 짐작할 수도 있어요."},
+  "BLUETOOTH_CONNECT": {"category": "주변 기기", "level": "runtime", "title": "블루투스 기기 연결", "description": "허용하면 앱이 이어폰이나 워치처럼 연결해 둔 블루투스 기기와 통신할 수 있어요."},
+  "NEARBY_WIFI_DEVICES": {"category": "주변 기기", "level": "runtime", "title": "주변 Wi-Fi 기기", "description": "허용하면 앱이 주변의 Wi-Fi 기기를 찾고 연결할 수 있어요."},
+  "BLUETOOTH": {"category": "주변 기기", "level": "normal", "title": "블루투스 사용", "description": "앱이 블루투스 기능을 쓸 수 있어요. 예전 Android 버전에서 쓰던 권한이에요."},
+  "NFC": {"category": "주변 기기", "level": "normal", "title": "NFC 사용", "description": "앱이 휴대전화를 갖다 대서 교통카드나 태그를 읽을 수 있어요."},
+
+  "INTERNET": {"category": "네트워크", "level": "normal", "title": "인터넷 연결", "description": "앱이 인터넷에 연결할 수 있어요. 이 권한만으로 내 정보를 보냈는지는 알 수 없어요."},
+  "ACCESS_NETWORK_STATE": {"category": "네트워크", "level": "normal", "title": "네트워크 상태 확인", "description": "앱이 지금 Wi-Fi나 모바일 데이터에 연결돼 있는지 알 수 있어요."},
+  "ACCESS_WIFI_STATE": {"category": "네트워크", "level": "normal", "title": "Wi-Fi 정보 확인", "description": "앱이 연결된 Wi-Fi의 정보를 확인할 수 있어요."},
+  "CHANGE_WIFI_STATE": {"category": "네트워크", "level": "normal", "title": "Wi-Fi 설정 변경", "description": "앱이 Wi-Fi 연결을 켜거나 바꿀 수 있어요. 최신 Android에서는 일부만 가능해요."},
+
+  "POST_NOTIFICATIONS": {"category": "알림", "level": "runtime", "title": "알림 표시", "description": "허용하면 앱이 휴대전화 화면에 알림을 띄울 수 있어요. Android 13부터 따로 허락을 받아요."},
+  "com.google.android.c2dm.permission.RECEIVE": {"category": "알림", "level": "normal", "title": "푸시 메시지 받기", "description": "앱이 서버에서 보내는 푸시 메시지를 받을 수 있어요."},
+
+  "USE_BIOMETRIC": {"category": "보안·인증", "level": "normal", "title": "생체 인증 사용", "description": "앱이 지문이나 얼굴 인식으로 본인 확인을 요청할 수 있어요. 앱은 지문이나 얼굴 정보 자체를 받지 않아요."},
+  "USE_FINGERPRINT": {"category": "보안·인증", "level": "normal", "title": "지문 인증 사용", "description": "앱이 지문으로 본인 확인을 요청할 수 있어요. 예전 Android 버전에서 쓰던 권한이에요."},
+
+  "RECEIVE_BOOT_COMPLETED": {"category": "앱 동작", "level": "normal", "title": "부팅 후 자동 시작", "description": "휴대전화를 켜면 앱이 자동으로 실행될 수 있어요."},
+  "WAKE_LOCK": {"category": "앱 동작", "level": "normal", "title": "절전 모드 방지", "description": "앱이 작업하는 동안 휴대전화가 잠들지 않게 할 수 있어요."},
+  "VIBRATE": {"category": "앱 동작", "level": "normal", "title": "진동", "description": "앱이 휴대전화를 진동시킬 수 있어요."},
+  "FOREGROUND_SERVICE": {"category": "앱 동작", "level": "normal", "title": "백그라운드 작업 유지", "description": "앱을 닫아도 알림을 띄운 채로 음악 재생 같은 작업을 계속할 수 있어요."},
+  "SYSTEM_ALERT_WINDOW": {"category": "앱 동작", "level": "special", "title": "다른 앱 위에 표시", "description": "설정에서 켜면 앱이 다른 앱 화면 위에 창을 띄울 수 있어요."},
+  "SCHEDULE_EXACT_ALARM": {"category": "앱 동작", "level": "special", "title": "정확한 시각에 실행", "description": "앱이 정해진 시각에 맞춰 알람이나 작업을 실행할 수 있어요."},
+
+  "QUERY_ALL_PACKAGES": {"category": "설치된 앱", "level": "normal", "title": "설치된 앱 목록 보기", "description": "앱이 내 휴대전화에 설치된 다른 앱 목록을 볼 수 있어요. 따로 묻지 않고 설치만으로 허용돼요."},
+  "REQUEST_INSTALL_PACKAGES": {"category": "설치된 앱", "level": "special", "title": "다른 앱 설치 요청", "description": "설정에서 허용하면 앱이 다른 앱의 설치 화면을 띄울 수 있어요."},
+
+  "com.google.android.gms.permission.AD_ID": {"category": "광고·추적", "level": "normal", "title": "광고 ID 사용", "description": "앱이 이 기기의 광고 ID를 읽을 수 있어요. 광고 ID는 광고 회사가 여러 앱에서 같은 사람을 알아보는 데 쓰여요. 기기 설정에서 광고 ID를 삭제할 수 있어요."},
+  "com.android.vending.BILLING": {"category": "결제", "level": "normal", "title": "앱 내 결제", "description": "앱이 Google Play를 통해 유료 아이템이나 구독 결제를 요청할 수 있어요."}
 }
