@@ -3,16 +3,22 @@
 import json
 from pathlib import Path
 
+from .trackers import normalize_trackers
+
 
 CATALOG = json.loads((Path(__file__).parent / "catalog.json").read_text(encoding="utf-8"))
 PREFIX = "android.permission."
 
 
 def normalize_permission(name: str) -> dict:
-    key = name.removeprefix(PREFIX)
-    entry = CATALOG.get(key) if name.startswith(PREFIX) else None
+    # Full names (e.g. com.google.android.gms.permission.AD_ID) are matched first,
+    # then android.permission.* names by their short key (e.g. CAMERA).
+    entry = CATALOG.get(name)
+    if entry is None and name.startswith(PREFIX):
+        entry = CATALOG.get(name.removeprefix(PREFIX))
     if entry:
         return {"name": name, **entry, "known": True}
+    key = name.removeprefix(PREFIX)
     return {
         "name": name,
         "category": "기타·미분류",
@@ -39,6 +45,7 @@ def normalize_report(report: dict, file_name: str, scan_hash: str) -> dict:
         "appName": report.get("app_name") or file_name,
         "packageName": report.get("package_name") or "",
         "permissions": permissions,
+        "trackers": normalize_trackers(report),
         "source": "mobsf",
     }
 
